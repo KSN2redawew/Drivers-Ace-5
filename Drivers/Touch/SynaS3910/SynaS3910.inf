@@ -1,0 +1,57 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ManufacturerName%
+CatalogFile = SynaS3910.cat
+DriverVer   = 09/01/2025,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+SynaS3910.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64
+
+[Standard.NTARM64]
+%SynaS3910.DeviceDesc% = SynaS3910_Device, ACPI\SYNA3910
+
+[SynaS3910_Device.NT]
+CopyFiles = Drivers_Dir
+
+[SynaS3910_Device.NT.HW]
+AddReg = SynaS3910_HW_AddReg
+
+[SynaS3910_HW_AddReg]
+HKR,,"LowerFilters",0x00010008,"vhf"
+
+[Drivers_Dir]
+SynaS3910.sys
+
+[SynaS3910_Device.NT.Services]
+AddService = SynaS3910, 0x00000002, SynaS3910_Service_Inst
+
+[SynaS3910_Service_Inst]
+DisplayName    = %SynaS3910.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\SynaS3910.sys
+
+[SynaS3910_Device.NT.Wdf]
+KmdfService = SynaS3910, SynaS3910_wdfsect
+
+[SynaS3910_wdfsect]
+KmdfLibraryVersion = 1.33
+
+[Strings]
+ManufacturerName     = "KSN-WOA"
+DiskName             = "Synaptics S3910 Installation Disk"
+SynaS3910.DeviceDesc = "Synaptics S3910 SPI Touch Screen (VHF)"
+SynaS3910.SVCDESC    = "Synaptics S3910 Touch Driver"

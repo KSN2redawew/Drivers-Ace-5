@@ -1,0 +1,16 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Binary driver files
+*.sys binary
+*.cat binary
+*.cer binary
+*.dll binary
+*.exe binary
+*.bin binary
+*.img binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.ppkg binary

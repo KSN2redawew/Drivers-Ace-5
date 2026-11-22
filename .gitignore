@@ -1,0 +1,29 @@
+# Private keys & signing credentials
+*.pfx
+*.pvk
+*.key
+*.pem
+
+# Crash dumps & diagnostics
+*.dmp
+*.log
+*.etl
+
+# Build artifacts & temp files
+*.obj
+*.lib
+*.exp
+*.pdb
+*.tlog
+*.lastcodeanalysissucceeded
+*.recipe
+*.ilk
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*~
+.vscode/
+.vs/
