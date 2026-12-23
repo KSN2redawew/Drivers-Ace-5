@@ -8,3 +8,10 @@ Windows 11 is already up and booting. Next step: bringing up hardware drivers an
 
 ### Project status
 Check [STATUS.md](status.md) for current development progress, known issues and upcoming milestones.
+
+### Driver source code
+Source code for the ported drivers is available in the [`sources`](../../tree/sources) branch.
+
+### Credits
+- Thanks to [x9hw32](https://github.com/x9hw32) for the Wi-Fi driver for OnePlus Ace 2 Pro (`rajok`).
+- Thanks to [deinthoedoka](https://github.com/deinthoedoka/TB710FU-WOA) (`DrrrrrrZM`) for the Lenovo TB710FU-WOA SM8650 drivers.
