@@ -6,7 +6,5 @@ Yeah, yeah, the repo has been sitting idle for 3 weeks, but now I'm starting to 
 
 Windows 11 is already up and booting. Next step: bringing up hardware drivers and fixing remaining issues.
 
-### Status
-- **Windows 11 Boot:** Working
-- **Touchscreen (Synaptics S3910):** Working
-- **Drivers & Hardware Bring-up:** In progress
+### Project status
+Check [STATUS.md](status.md) for current development progress, known issues and upcoming milestones.
