@@ -14,7 +14,7 @@
 
 | Feature | Notes | Status |
 |---|---|---|
-| UEFI | `Mu-giulia-0-xigua-gpu.img` | ✅ |
+| UEFI | `Mu-giulia-0` | ✅ |
 | Windows Boot | Boots to Desktop | ✅ |
 | Internal Storage | UFS 4.0 | ✅ |
 | microSD | Not present | ❌ |
