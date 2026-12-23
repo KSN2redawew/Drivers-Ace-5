@@ -1,0 +1,12 @@
+*.sys
+*.dll
+*.obj
+*.cat
+*.lib
+*.exp
+*.pdb
+*.log
+*.bak
+*.tmp
+out/
+build/

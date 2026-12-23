@@ -1,0 +1,71 @@
+;----------------------------------------------------------------------------
+; tb710bt.inf - Lenovo TB710FU (SM8650 / WCN7850) Bluetooth BTHX lower filter
+;
+; Binds to the root-enumerated devnode ROOT\TB710BT created by install_bt.ps1.
+; BthMini stays the function driver (Include=bth.inf + Needs=BthMini.NT);
+; we only inject ourselves as its LowerFilters.
+;----------------------------------------------------------------------------
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Bluetooth
+ClassGuid   = {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Provider    = %ManufacturerName%
+DriverVer   = 12/16/2026,1.0.0.10
+CatalogFile = tb710bt.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+tb710bt.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = TbBt_Install, ROOT\TB710BT
+
+[TbBt_Install.NT]
+CopyFiles = TbBt_CopyFiles
+; BthMini is the function driver for this devnode.
+Include      = bth.inf
+Needs        = BthMini.NT
+
+[TbBt_CopyFiles]
+tb710bt.sys
+
+; BthMini's .NT.HW section is what declares the LowerFilters value; we add our
+; own filter on top of it.
+[TbBt_Install.NT.HW]
+Include = bth.inf
+Needs   = BthMini.NT.HW
+AddReg  = TbBt_LowerFilters_AddReg
+
+[TbBt_LowerFilters_AddReg]
+HKR,,"LowerFilters",0x00010000,"tb710bt"
+
+[TbBt_Install.NT.Services]
+Include = bth.inf
+Needs   = BthMini.NT.Services
+; Flags MUST be 0 here: 0x2 would re-register tb710bt as the devnode's function
+; driver service and push BthMini out of the stack (verified: with 0x2 the
+; devnode Service became tb710bt and START_DEVICE failed with Code 10).
+AddService = tb710bt, 0x00000000, TbBt_Service_Inst
+
+[TbBt_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\tb710bt.sys
+
+[Strings]
+ManufacturerName = "TB710FU WoA"
+DiskName         = "TB710FU WCN7850 Bluetooth Driver Disk"
+DeviceDesc       = "TB710FU WCN7850 Bluetooth (GENI UART)"
+ServiceDesc      = "TB710FU WCN7850 Bluetooth BTHX Transport"
