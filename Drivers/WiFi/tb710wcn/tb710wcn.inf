@@ -1,0 +1,46 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+DriverVer   = 12/12/2026,1.0.0.3
+CatalogFile = tb710wcn.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+tb710wcn.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTARM64
+
+[Standard.NTARM64]
+%DeviceDesc% = TbWcn_Install, ACPI\TBI0001
+%DeviceDesc% = TbWcn_Install, ACPI\VEN_TBI&DEV_0001
+
+[TbWcn_Install.NT]
+CopyFiles = TbWcn_CopyFiles
+
+[TbWcn_CopyFiles]
+tb710wcn.sys
+
+[TbWcn_Install.NT.Services]
+AddService = tb710wcn, 0x00000002, TbWcn_Service_Inst
+
+[TbWcn_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\tb710wcn.sys
+
+[Strings]
+ManufacturerName = "TB710FU WoA"
+DiskName         = "TB710FU WCN7850 MBI Bridge Driver Disk"
+DeviceDesc       = "TB710FU WCN7850 GICv3-MBI Interrupt Bridge"
+ServiceDesc      = "TB710FU WCN7850 GICv3-MBI Interrupt Bridge"

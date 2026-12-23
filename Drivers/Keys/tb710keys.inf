@@ -1,0 +1,49 @@
+; tb710keys.inf - Lenovo TB710FU (SM8650) Native HID Physical Buttons Minidriver
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ProviderName%
+DriverVer   = 12/15/2026,1.0.0.8
+CatalogFile = tb710keys.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+tb710keys.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Models,NTARM64
+
+[Models.NTARM64]
+%DeviceName% = Tb710Keys_Inst, ROOT\TB710KEYS
+%DeviceNameAcpi% = Tb710Keys_Inst, ACPI\TB710001
+
+[Tb710Keys_Inst.NT]
+CopyFiles = Tb710Keys_Copy
+
+[Tb710Keys_Copy]
+tb710keys.sys
+
+[Tb710Keys_Inst.NT.Services]
+AddService = tb710keys, 0x00000002, Tb710Keys_Service
+
+[Tb710Keys_Service]
+DisplayName    = %ServiceName%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\tb710keys.sys
+
+[Strings]
+ProviderName     = "TB710FU WoA"
+ManufacturerName = "Lenovo TB710FU"
+DiskName         = "TB710FU Physical Buttons Driver Disk"
+DeviceName       = "Lenovo TB710FU Physical Power and Volume Buttons"
+DeviceNameAcpi   = "Lenovo TB710FU Power/Volume Buttons (PON wake)"
+ServiceName      = "TB710FU Native HID Physical Buttons Minidriver"
